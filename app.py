@@ -1,5 +1,5 @@
 """
-LLM inference Profiler: Compare inference performance across multi-turn conversations.
+KV-Cache Benchmark: Compare cached vs. uncached inference across multi-turn conversations.
 """
 
 import argparse
@@ -15,7 +15,7 @@ def interactive_chat():
     comparison = InferenceComparison()
 
     print("\n" + "=" * 90)
-    print("LLM Inference-Profiler - PyTorch KV-Cache Comparison")
+    print("KV-Cache Benchmark - PyTorch Cached vs. Uncached Inference")
     print("=" * 90)
     print("Type prompts to compare PyTorch inference with and without KV-cache")
     print("Multi-turn conversations demonstrate cache reuse benefits")
@@ -52,7 +52,7 @@ def interactive_chat():
 
 def main():
     parser = argparse.ArgumentParser(
-        description="LLM Inference-Profiler: Compare inference performance",
+        description="KV-Cache Benchmark: Compare cached vs. uncached inference performance",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:

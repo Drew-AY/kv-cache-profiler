@@ -1,6 +1,6 @@
-# LLM Inference Profiler
+# KV-Cache Benchmark
 
-An educational profiler that measures what a KV-cache actually buys you. It runs the same model two ways — recomputing attention from scratch versus caching and reusing it — across a multi-turn conversation, and breaks the cost down into prefill and decode.
+An educational benchmark that measures what a KV-cache actually buys you. It runs the same model two ways — recomputing attention from scratch versus caching and reusing it — across a multi-turn conversation, and breaks the cost down into prefill and decode.
 
 This project is as much about *how to benchmark GPU inference correctly* as it is about
 KV-caches. Getting trustworthy numbers out of Apple Silicon's MPS backend required finding and fixing several measurement traps — each one looked at first like a real performance difference, and turned out to be an artifact of how the benchmark itself was run. The [Measurement Notes](#measurement-notes) section below walks through each one, since the traps generalize to benchmarking any PyTorch model on MPS, not just this comparison.
@@ -137,7 +137,7 @@ prefill effect compounding on top.
 
 ## Measurement Notes
 
-Naive timing on this workload is badly misleading, so the profiler takes some care. Each
+Naive timing on this workload is badly misleading, so the benchmark takes some care. Each
 of these was found by noticing a number that didn't make sense, then tracking down why —
 that process is worth understanding even if you never touch this specific code.
 
@@ -163,7 +163,7 @@ that process is worth understanding even if you never touch this specific code.
   since both problems are fixed by "run the GPU right before you time it."
 - **These are two separate costs needing two separate fixes** — compilation is paid once
   per shape, idle-ramp is paid once per gap in GPU activity. A fix for one does not cover
-  the other; the profiler needed both `warmup_model` (startup, broad) and `wake_gpu`
+  the other; the benchmark needed both `warmup_model` (startup, broad) and `wake_gpu`
   (every turn, precise) before per-turn numbers stopped being inconsistent run to run.
 - **`torch.mps.synchronize()` at timing boundaries.** MPS queues work asynchronously, so
   an unsynchronized `perf_counter()` measures enqueue time, not compute, and smears the
